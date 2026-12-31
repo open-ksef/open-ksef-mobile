@@ -1,0 +1,40 @@
+name: Błąd / Bug report
+description: Coś nie działa / Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Uwaga: zgłoszenia są publiczne.** Nie wklejaj faktur, numerów NIP, tokenów KSeF ani haseł. Lukę bezpieczeństwa zgłoś zgodnie z [SECURITY.md](https://github.com/open-ksef/open-ksef-mobile/blob/main/SECURITY.md).
+
+        **Warning: issues are public.** Do not paste invoices, NIP numbers, KSeF tokens or passwords. Report a security vulnerability as described in [SECURITY.md](https://github.com/open-ksef/open-ksef-mobile/blob/main/SECURITY.md).
+
+        Możesz pisać po polsku lub po angielsku. Polish and English are both fine.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Oczekiwany i faktyczny wynik / Expected and actual result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wersja aplikacji / App version
+      placeholder: 1.0.15
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: System / Platform
+      options:
+        - Android
+        - iOS
+    validations:
+      required: true
