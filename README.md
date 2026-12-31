@@ -56,7 +56,7 @@ A version tag runs the [release workflow](.github/workflows/release.yml): signed
 
 ## Contributing and security
 
-[CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
+[CONTRIBUTING.md](CONTRIBUTING.md). Bugs and feature requests: [GitHub Issues](https://github.com/open-ksef/open-ksef-mobile/issues). Security reports: [SECURITY.md](SECURITY.md).
 
 ## License
 

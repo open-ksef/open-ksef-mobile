@@ -60,15 +60,15 @@ dotnet test src/OpenKSeF.Mobile.Tests/OpenKSeF.Mobile.Tests.csproj
 
 ## Reporting bugs
 
-E-mail **openksef@proton.me**. Include:
+Open a [bug report](https://github.com/open-ksef/open-ksef-mobile/issues/new?template=bug_report.yml), in Polish or English. Issues are public: do not paste invoices, NIP numbers, KSeF tokens or passwords. Include:
 
 - Steps to reproduce
 - Expected vs actual behavior
-- Environment details (OS, .NET version, Android/iOS version)
+- App version and platform (Android or iOS)
 
 ## Requesting features
 
-E-mail **openksef@proton.me**. Describe:
+Open an [issue](https://github.com/open-ksef/open-ksef-mobile/issues), in Polish or English. Describe:
 
 - The problem you're trying to solve
 - Your proposed solution
