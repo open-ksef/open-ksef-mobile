@@ -1,4 +1,7 @@
+using System.Buffers.Binary;
 using System.Globalization;
+using System.IO.Compression;
+using System.Text;
 using System.Text.RegularExpressions;
 using OpenKSeF.Mobile.ViewModels;
 using Xunit;
@@ -64,6 +67,36 @@ public class ThemeCoverageTests
         const int ihdrColourType = 25;
         Assert.Equal(0, png[ihdrColourType]);
         Assert.Equal(-1, png.AsSpan().IndexOf("tRNS"u8));
+    }
+
+    [Fact]
+    public void KodIPng_DecodesToVerificationUrl()
+    {
+        const string url = "https://qr-test.ksef.mf.gov.pl/invoice/1111111111/05-11-2026/UtQp9Gpc51y-u3xApZjIjgkpZ01js-J8KflSPW8WzIE";
+        var png = IssuedInvoiceDetailsViewModel.QrPng(url);
+        var size = BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16));
+        using var idat = new MemoryStream();
+        for (var at = 8; at < png.Length;)
+        {
+            var length = BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(at));
+            if (Encoding.ASCII.GetString(png, at + 4, 4) == "IDAT")
+                idat.Write(png, at + 8, length);
+            at += length + 12;
+        }
+        idat.Position = 0;
+        using var pixels = new ZLibStream(idat, CompressionMode.Decompress);
+        var rgba = new byte[size * size * 4];
+        Array.Fill(rgba, (byte)255);
+        var row = new byte[1 + (size + 7) / 8];
+        for (var y = 0; y < size; y++)
+        {
+            pixels.ReadExactly(row);
+            Assert.Equal(0, row[0]);
+            for (var x = 0; x < size; x++)
+                rgba.AsSpan((y * size + x) * 4, 3).Fill((row[1 + x / 8] >> (7 - x % 8) & 1) == 0 ? (byte)0 : (byte)255);
+        }
+
+        Assert.Equal(url, ScanSetupQrViewModel.DecodeRgba32(rgba, size, size));
     }
 
     [Theory]
